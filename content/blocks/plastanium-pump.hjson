@@ -2,7 +2,7 @@ type: Pump
 name: Plastanium Pump
 description: Extracts liquids efficiently using a lightweight plastanium-lined impeller and high-speed motor.
 health: 220
-size: 2
+size: 1
 pumpAmount: 0.35
 liquidCapacity: 60
 hasPower: true
