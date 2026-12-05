@@ -1,0 +1,19 @@
+type: Pump
+name: Thorium Pump
+description: Extracts liquids rapidly from floor tiles using a heavy thorium-reinforced drive. High throughput with higher power draw.
+health: 260
+size: 1
+pumpAmount: 0.45
+liquidCapacity: 80
+hasPower: true
+consumes: {
+  power: 0.6
+}
+requirements: [
+  metaglass/50
+  thorium/40
+  silicon/30
+  plastanium/15
+]
+category: liquid
+research: lead-pump
