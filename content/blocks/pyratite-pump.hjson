@@ -1,0 +1,19 @@
+type: Pump
+name: Pyratite Pump
+description: Extracts liquids rapidly using a pyratite-driven thermal turbine. High output with moderate power draw.
+health: 190
+size: 2
+pumpAmount: 0.28
+liquidCapacity: 45
+hasPower: true
+consumes: {
+  power: 0.3
+}
+requirements: [
+  pyratite/25
+  graphite/25
+  metaglass/30
+  lead/20
+]
+category: liquid
+research: graphite-pump
