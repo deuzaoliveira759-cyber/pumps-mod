@@ -2,7 +2,7 @@ type: Pump
 name: Blast Compound Pump
 description: Extracts liquids using a high-pressure blast-compound shock drive. Fast output with noticeable power draw.
 health: 210
-size: 2
+size: 1
 pumpAmount: 0.32
 liquidCapacity: 50
 hasPower: true
