@@ -1,0 +1,20 @@
+type: Pump
+name: Phase Fabric Pump
+description: Extracts liquids rapidly through a phase-fabric resonant impeller. High output with heavy power draw.
+health: 320
+size: 1
+pumpAmount: 0.8
+liquidCapacity: 110
+hasPower: true
+consumes: {
+  power: 1.5
+}
+requirements: [
+  metaglass/75
+  phase-fabric/45
+  silicon/45
+  thorium/35
+  plastanium/25
+]
+category: liquid
+research: thorium-pump
