@@ -1,0 +1,27 @@
+type: Pump
+name: Surge Turbine Pump
+description: Massive 4x4 magnetohydrodynamic pump capable of draining entire reservoirs rapidly.
+size: 4
+health: 1400
+
+# Pumping stats
+# 0.45 * 16 tiles * 60 = 432 liquid/sec
+pumpAmount: 0.45
+liquidCapacity: 400
+warmupSpeed: 0.01
+
+# Power consumption (9.0 * 60 = 540 power/sec)
+consumes: {
+  power: 9.0
+}
+
+# Build & Tech Tree
+category: liquid
+requirements: [
+  thorium/220
+  plastanium/160
+  silicon/180
+  phase-fabric/75
+  surge-alloy/60
+]
+research: cryo-pump
