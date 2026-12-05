@@ -1,0 +1,14 @@
+type: Pump
+name: Lead Pump
+description: Extracts liquids from floor tiles using a simple lead and metaglass mechanism.
+health: 120
+size: 1
+pumpAmount: 0.08
+liquidCapacity: 15
+hasPower: false
+requirements: [
+  lead/20
+  metalglass/10
+]
+category: liquid
+research: mechanical-pump
