@@ -2,7 +2,7 @@ type: Pump
 name: Surge Alloy Pump
 description: Extracts liquids at high speed using a surge-alloy drive and reinforced housing. High throughput with heavy power draw.
 health: 340
-size: 3
+size: 1
 pumpAmount: 0.7
 liquidCapacity: 120
 hasPower: true
