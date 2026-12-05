@@ -1,0 +1,26 @@
+type: Pump
+name: Reinforced Pump
+description: A pressurized 2x2 pump capable of extracting large volumes of liquid. Requires power.
+size: 2
+health: 240
+
+# Pumping stats
+# 0.25 * 4 tiles * 60 = 60 liquid/sec
+pumpAmount: 0.25
+liquidCapacity: 60
+warmupSpeed: 0.02
+
+# Power consumption (0.5 * 60 = 30 power/sec)
+consumes: {
+  power: 0.5
+}
+
+# Build & Tech Tree
+category: liquid
+requirements: [
+  copper/40
+  titanium/35
+  silicon/25
+  metaglass/30
+]
+research: basic-pump
