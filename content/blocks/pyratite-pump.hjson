@@ -2,7 +2,7 @@ type: Pump
 name: Pyratite Pump
 description: Extracts liquids rapidly using a pyratite-driven thermal turbine. High output with moderate power draw.
 health: 190
-size: 2
+size: 1
 pumpAmount: 0.28
 liquidCapacity: 45
 hasPower: true
