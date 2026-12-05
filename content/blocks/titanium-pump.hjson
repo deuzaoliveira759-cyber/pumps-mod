@@ -1,0 +1,18 @@
+type: Pump
+name: Titanium Pump
+description: Extracts liquids from floor tiles using a powered titanium mechanism. Faster than early pumps, with moderate power draw.
+health: 160
+size: 2
+pumpAmount: 0.25
+liquidCapacity: 40
+hasPower: true
+consumes: {
+  power: 0.2
+}
+requirements: [
+  metaglass/30
+  titanium/25
+  silicon/15
+]
+category: liquid
+research: lead-pump
