@@ -1,0 +1,15 @@
+type: Pump
+name: Graphite Pump
+description: Extracts liquids from floor tiles using a reinforced graphite and metaglass impeller. Faster and more durable than a lead pump.
+health: 150
+size: 1
+pumpAmount: 0.14
+liquidCapacity: 25
+hasPower: false
+requirements: [
+  graphite/20
+  lead/15
+  metaglass/15
+]
+category: liquid
+research: lead-pump
