@@ -1,0 +1,27 @@
+type: Pump
+name: Singularity Siphon
+description: Generates localized gravitational wells to pull fluids upward at near-theoretical limits.
+size: 4
+health: 2200
+
+# Pumping stats
+# 0.75 * 16 tiles * 60 = 720 liquid/sec
+pumpAmount: 0.75
+liquidCapacity: 800
+warmupSpeed: 0.008
+
+# Power consumption (18.0 * 60 = 1080 power/sec)
+consumes: {
+  power: 18.0
+}
+
+# Build & Tech Tree
+category: liquid
+requirements: [
+  thorium/350
+  plastanium/250
+  silicon/300
+  phase-fabric/150
+  surge-alloy/140
+]
+research: surge-pump
