@@ -1,0 +1,19 @@
+type: Pump
+name: Basic Pump
+description: Extracts liquids from liquid tiles at a steady rate. Requires no power.
+size: 1
+health: 80
+
+# Pumping stats
+# Note: Actual output/sec = pumpAmount * (size * size) * 60
+# 0.15 * 1 * 60 = 9 liquid/sec
+pumpAmount: 0.15
+liquidCapacity: 20
+
+# Build & Tech Tree
+category: liquid
+requirements: [
+  copper/20
+  metaglass/15
+]
+research: mechanical-pump
