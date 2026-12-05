@@ -1,0 +1,27 @@
+type: Pump
+name: Cryo-Pressurized Pump
+description: Uses supercooled impellers to prevent cavitation at extreme suction pressures.
+size: 3
+health: 850
+
+# Pumping stats
+# 0.50 * 9 tiles * 60 = 270 liquid/sec
+pumpAmount: 0.50
+liquidCapacity: 240
+warmupSpeed: 0.012
+
+# Power consumption (4.5 * 60 = 270 power/sec)
+consumes: {
+  power: 4.5
+}
+
+# Build & Tech Tree
+category: liquid
+requirements: [
+  titanium/140
+  thorium/110
+  plastanium/85
+  silicon/100
+  phase-fabric/35
+]
+research: industrial-pump
