@@ -1,0 +1,27 @@
+type: Pump
+name: Industrial Pump
+description: High-capacity 3x3 pump engineered for maximum fluid extraction.
+size: 3
+health: 520
+
+# Pumping stats
+# 0.35 * 9 tiles * 60 = 189 liquid/sec
+pumpAmount: 0.35
+liquidCapacity: 150
+warmupSpeed: 0.015
+
+# Power consumption (2.0 * 60 = 120 power/sec)
+consumes: {
+  power: 2.0
+}
+
+# Build & Tech Tree
+category: liquid
+requirements: [
+  titanium/90
+  thorium/65
+  plastanium/45
+  silicon/60
+  metaglass/60
+]
+research: serpulo-reinforced-pump
