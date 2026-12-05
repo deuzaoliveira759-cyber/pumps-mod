@@ -2,7 +2,7 @@ type: Pump
 name: Titanium Pump
 description: Extracts liquids from floor tiles using a powered titanium mechanism. Faster than early pumps, with moderate power draw.
 health: 160
-size: 2
+size: 1
 pumpAmount: 0.25
 liquidCapacity: 40
 hasPower: true
