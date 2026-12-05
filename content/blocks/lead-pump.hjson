@@ -8,7 +8,7 @@ liquidCapacity: 15
 hasPower: false
 requirements: [
   lead/20
-  metalglass/10
+  metaglass/10
 ]
 category: liquid
 research: mechanical-pump
