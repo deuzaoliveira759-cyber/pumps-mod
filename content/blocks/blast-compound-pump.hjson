@@ -1,0 +1,19 @@
+type: Pump
+name: Blast Compound Pump
+description: Extracts liquids using a high-pressure blast-compound shock drive. Fast output with noticeable power draw.
+health: 210
+size: 2
+pumpAmount: 0.32
+liquidCapacity: 50
+hasPower: true
+consumes: {
+  power: 0.4
+}
+requirements: [
+  blast-compound/25
+  metaglass/35
+  graphite/25
+  lead/25
+]
+category: liquid
+research: pyratite-pump
