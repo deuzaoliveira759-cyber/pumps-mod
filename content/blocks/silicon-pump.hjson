@@ -1,0 +1,18 @@
+type: Pump
+name: Silicon Pump
+description: Extracts liquids smoothly using a precision silicon-guided impeller.
+health: 175
+size: 1
+pumpAmount: 0.22
+liquidCapacity: 35
+hasPower: true
+consumes: {
+  power: 0.25
+}
+requirements: [
+  silicon/30
+  metaglass/25
+  lead/20
+]
+category: liquid
+research: graphite-pump
