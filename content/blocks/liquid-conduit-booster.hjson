@@ -1,0 +1,14 @@
+type: LiquidRouter
+name: Liquid Conduit Booster
+description: High-capacity liquid hub and distributor for dense pump arrays.
+health: 210
+size: 2
+liquidCapacity: 120
+hasPower: false
+requirements: [
+  metaglass/35
+  titanium/25
+  graphite/20
+]
+category: liquid
+research: liquid-router
