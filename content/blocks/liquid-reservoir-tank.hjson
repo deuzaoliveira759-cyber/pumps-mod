@@ -1,0 +1,15 @@
+type: LiquidRouter
+name: Liquid Reservoir Tank
+description: Heavy liquid storage tank for buffering high-output pump lines.
+health: 480
+size: 3
+liquidCapacity: 2400
+hasPower: false
+requirements: [
+  titanium/80
+  metaglass/70
+  plastanium/35
+  silicon/40
+]
+category: liquid
+research: liquid-tank
