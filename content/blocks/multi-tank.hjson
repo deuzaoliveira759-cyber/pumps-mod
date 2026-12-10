@@ -1,7 +1,7 @@
 name: Multi Tank
 description: "[Support] Quad-chamber storage tank capable of holding up to 4 different liquids simultaneously."
 health: 650
-size: 3
+size: 4
 liquidCapacity: 800
 hasPower: false
 requirements: [
