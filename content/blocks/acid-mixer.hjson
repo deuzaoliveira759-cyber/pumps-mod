@@ -34,15 +34,6 @@ drawer: {
       suffix: -bottom
     }
     {
-      type: DrawBubbles
-      color: 9eff5c
-      sides: 8
-      recurrence: 4
-      spread: 8
-      radius: 2
-      amount: 10
-    }
-    {
       type: DrawDefault
     }
   ]
