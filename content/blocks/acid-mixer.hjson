@@ -17,7 +17,7 @@ consumes: {
     ]
   }
   liquid: {
-    liquid: water
+    drawLiquid: water
     amount: 0.2
   }
 }
