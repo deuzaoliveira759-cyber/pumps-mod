@@ -15,6 +15,3 @@ version: 1.2
 
 # Minimum Mindustry build required (160 is the latest stable v7 build)
 minGameVersion: 160
-
-# Set to true only if your mod has zero Java/JS scripts and is pure content/sprites (speeds up loading)
-contentOnly: true
