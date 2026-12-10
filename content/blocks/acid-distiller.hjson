@@ -1,0 +1,63 @@
+type: GenericCrafter
+name: Concentrated Acid Distiller
+description: High-throughput refinery that distills blast compound and water into pressurized Acid.
+health: 520
+size: 3
+hasPower: true
+hasLiquids: true
+hasItems: true
+craftTime: 45
+outputLiquid: acid/0.45
+consumes: {
+  power: 1.8
+  items: {
+    items: [
+      blast-compound/1
+      thorium/1
+    ]
+  }
+  liquid: {
+    liquid: water
+    amount: 0.4
+  }
+}
+drawer: {
+  type: DrawMulti
+  drawers: [
+    {
+      type: DrawRegion
+      suffix: -bottom
+    }
+    {
+      type: DrawLiquidRegion
+      liquid: acid
+      suffix: -liquid
+    }
+    {
+      type: DrawFlame
+      flameColor: 7dff2e
+      flameRadius: 5
+      flameRadiusIn: 2.2
+    }
+    {
+      type: DrawBubbles
+      color: 7dff2e
+      sides: 10
+      recurrence: 3
+      spread: 12
+      radius: 2.5
+      amount: 16
+    }
+    {
+      type: DrawDefault
+    }
+  ]
+}
+requirements: [
+  thorium/70
+  plastanium/45
+  metaglass/60
+  silicon/55
+]
+category: crafting
+research: acid-mixer
