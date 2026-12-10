@@ -30,14 +30,8 @@ drawer: {
     }
     {
       type: DrawLiquidRegion
-      liquid: acid
+      drawLiquid: acid
       suffix: -bottom
-    }
-    {
-      type: DrawFlame
-      flameColor: 7dff2e
-      flameRadius: 5
-      flameRadiusIn: 2.2
     }
     {
       type: DrawBubbles
