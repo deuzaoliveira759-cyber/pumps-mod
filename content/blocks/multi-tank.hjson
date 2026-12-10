@@ -1,0 +1,14 @@
+name: Multi Tank
+description: "[Support] Quad-chamber storage tank capable of holding up to 4 different liquids simultaneously."
+health: 650
+size: 3
+liquidCapacity: 800
+hasPower: false
+requirements: [
+  titanium/100
+  metaglass/90
+  plastanium/50
+  silicon/60
+]
+category: liquid
+research: liquid-reservoir-tank
