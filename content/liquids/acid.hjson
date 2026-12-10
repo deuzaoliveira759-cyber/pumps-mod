@@ -1,0 +1,11 @@
+name: Acid
+description: Corrosive industrial acid that dissolves armor and damages units and blocks on contact.
+color: 7dff2e
+lightColor: 9eff5c
+viscosity: 0.45
+temperature: 0.65
+heatCapacity: 0.5
+explosiveness: 0.05
+flammability: 0.0
+effect: acid-corroded
+research: slag
