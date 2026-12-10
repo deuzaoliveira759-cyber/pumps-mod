@@ -16,7 +16,7 @@ consumes: {
       pyratite/1
     ]
   }
-  liquid: {
+  liquids: {
     drawLiquid: water
     amount: 0.2
   }
