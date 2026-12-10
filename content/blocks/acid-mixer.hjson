@@ -30,7 +30,7 @@ drawer: {
     }
     {
       type: DrawLiquidRegion
-      liquid: acid
+      DrawLiquid: acid
       suffix: -bottom
     }
     {
