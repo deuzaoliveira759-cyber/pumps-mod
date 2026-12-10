@@ -1,0 +1,57 @@
+type: GenericCrafter
+name: Acid Mixer
+description: Synthesizes corrosive Acid by reacting spore pods and pyratite in water.
+health: 280
+size: 2
+hasPower: true
+hasLiquids: true
+hasItems: true
+craftTime: 60
+outputLiquid: acid/0.2
+consumes: {
+  power: 0.8
+  items: {
+    items: [
+      spore-pod/1
+      pyratite/1
+    ]
+  }
+  liquid: {
+    liquid: water
+    amount: 0.2
+  }
+}
+drawer: {
+  type: DrawMulti
+  drawers: [
+    {
+      type: DrawRegion
+      suffix: -bottom
+    }
+    {
+      type: DrawLiquidRegion
+      liquid: acid
+      suffix: -liquid
+    }
+    {
+      type: DrawBubbles
+      color: 9eff5c
+      sides: 8
+      recurrence: 4
+      spread: 8
+      radius: 2
+      amount: 10
+    }
+    {
+      type: DrawDefault
+    }
+  ]
+}
+requirements: [
+  titanium/45
+  metaglass/40
+  silicon/35
+  graphite/30
+]
+category: crafting
+research: spore-press
