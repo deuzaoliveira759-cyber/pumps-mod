@@ -18,12 +18,21 @@ const MultiPump = extend(Pump, "multi-pump", {
     },
 
     icons() {
-        let list = [];
-        if (this.bottomRegions[0] && this.bottomRegions[0].found()) list.push(this.bottomRegions[0]);
-        if (this.bottomRegions[1] && this.bottomRegions[1].found()) list.push(this.bottomRegions[1]);
-        list.push(this.region);
-        if (this.topRegion && this.topRegion.found()) list.push(this.topRegion);
-        return list;
+        let icons = [];
+        if (this.bottomRegions) {
+            for (let i = 0; i < this.bottomRegions.length; i++) {
+                if (this.bottomRegions[i] && this.bottomRegions[i].found()) {
+                    icons.push(this.bottomRegions[i]);
+                }
+            }
+        }
+        if (this.region && this.region.found()) {
+            icons.push(this.region);
+        }
+        if (this.topRegion && this.topRegion.found()) {
+            icons.push(this.topRegion);
+        }
+        return icons;
     },
 
     setStats() {
@@ -36,26 +45,38 @@ MultiPump.buildType = () => extend(Pump.PumpBuild, MultiPump, {
     storedLiquids: null,
     rotorAngle: 0,
 
-    created() {
-        this.super$created();
+    init(tile, team, shouldAdd, rotation) {
+        this.super$init(tile, team, shouldAdd, rotation);
         if (!this.storedLiquids) this.storedLiquids = [];
+        if (typeof this.rotorAngle !== "number") this.rotorAngle = 0;
+        return this;
     },
 
     acceptLiquid(source, liquid) {
         return false;
     },
 
-    addExtractedLiquid(liquid, amount) {
-        if (!liquid || amount <= 0) return;
-
+    findSlot(liquid) {
+        if (!this.storedLiquids) this.storedLiquids = [];
         for (let i = 0; i < this.storedLiquids.length; i++) {
             if (this.storedLiquids[i].liquid === liquid) {
-                let space = this.block.liquidCapacity - this.storedLiquids[i].amount;
-                if (space > 0) {
-                    this.storedLiquids[i].amount = Math.min(this.block.liquidCapacity, this.storedLiquids[i].amount + amount);
-                }
-                return;
+                return this.storedLiquids[i];
             }
+        }
+        return null;
+    },
+
+    addExtractedLiquid(liquid, amount) {
+        if (!liquid || isNaN(amount) || amount <= 0) return;
+        if (!this.storedLiquids) this.storedLiquids = [];
+
+        let slot = this.findSlot(liquid);
+        if (slot) {
+            let space = this.block.liquidCapacity - slot.amount;
+            if (space > 0) {
+                slot.amount = Math.min(this.block.liquidCapacity, slot.amount + amount);
+            }
+            return;
         }
 
         if (this.storedLiquids.length < this.block.maxLiquids) {
@@ -68,31 +89,36 @@ MultiPump.buildType = () => extend(Pump.PumpBuild, MultiPump, {
 
     updateTile() {
         if (!this.storedLiquids) this.storedLiquids = [];
+        if (typeof this.rotorAngle !== "number") this.rotorAngle = 0;
 
-        // Let vanilla power/efficiency update run cleanly without triggering single-liquid pumpAmount bugs
+        // Mantém a capacidade interna do módulo de líquidos compatível com cada slot
+        this.block.liquidCapacity = 120;
+
         if (this.efficiency > 0 && this.tile != null) {
             let foundLiquids = [];
             let size = this.block.size;
             let startX = this.tile.x - Math.floor((size - 1) / 2);
             let startY = this.tile.y - Math.floor((size - 1) / 2);
 
-            for (let x = 0; x < size; x++) {
-                for (let y = 0; y < size; y++) {
-                    let t = Vars.world.tile(startX + x, startY + y);
+            for (let dx = 0; dx < size; dx++) {
+                for (let dy = 0; dy < size; dy++) {
+                    let t = Vars.world.tile(startX + dx, startY + dy);
                     if (t == null) continue;
                     let floor = t.floor();
                     if (floor != null && floor.liquidDrop != null) {
                         let drop = floor.liquidDrop;
                         let mult = floor.liquidMultiplier || 1;
-                        let existing = null;
+                        let match = null;
+
                         for (let k = 0; k < foundLiquids.length; k++) {
                             if (foundLiquids[k].liquid === drop) {
-                                existing = foundLiquids[k];
+                                match = foundLiquids[k];
                                 break;
                             }
                         }
-                        if (existing) {
-                            existing.weight += mult;
+
+                        if (match) {
+                            match.weight += mult;
                         } else if (foundLiquids.length < this.block.maxLiquids) {
                             foundLiquids.push({ liquid: drop, weight: mult });
                         }
@@ -105,60 +131,72 @@ MultiPump.buildType = () => extend(Pump.PumpBuild, MultiPump, {
                 for (let i = 0; i < foundLiquids.length; i++) {
                     totalWeight += foundLiquids[i].weight;
                 }
-                let baseRate = this.block.pumpAmount * this.efficiency * Time.delta;
+
+                let totalRate = this.block.pumpAmount * this.efficiency * Time.delta;
                 for (let i = 0; i < foundLiquids.length; i++) {
                     let share = totalWeight > 0 ? (foundLiquids[i].weight / totalWeight) : (1 / foundLiquids.length);
-                    this.addExtractedLiquid(foundLiquids[i].liquid, baseRate * share);
+                    this.addExtractedLiquid(foundLiquids[i].liquid, totalRate * share);
                 }
+
                 this.rotorAngle = (this.rotorAngle + 2.8 * this.efficiency * Time.delta) % 360;
             }
         }
 
-        // Dump each stored liquid into nearby liquid blocks/conduits
+        // Escoa cada líquido armazenado de forma independente
         for (let i = this.storedLiquids.length - 1; i >= 0; i--) {
             let slot = this.storedLiquids[i];
-            if (slot.amount > 0.01) {
-                this.liquids.clear();
-                this.liquids.add(slot.liquid, slot.amount);
-                this.dumpLiquid(slot.liquid, 1.0);
-                let remaining = this.liquids.get(slot.liquid);
-                slot.amount = remaining > 0.001 ? remaining : 0;
+            if (!slot || !slot.liquid || slot.amount <= 0.001) {
+                this.storedLiquids.splice(i, 1);
+                continue;
             }
+
+            this.liquids.clear();
+            this.liquids.add(slot.liquid, slot.amount);
+            this.dumpLiquid(slot.liquid, 1.0);
+            let left = this.liquids.get(slot.liquid);
+            slot.amount = (!isNaN(left) && left > 0.001) ? left : 0;
+
             if (slot.amount <= 0.001) {
                 this.storedLiquids.splice(i, 1);
             }
         }
 
-        // Keep current liquid synced for UI/hover inspection
+        // Sincroniza o líquido principal para visualização
         this.liquids.clear();
-        for (let i = 0; i < this.storedLiquids.length; i++) {
-            this.liquids.add(this.storedLiquids[i].liquid, this.storedLiquids[i].amount);
+        if (this.storedLiquids.length > 0) {
+            this.liquids.add(this.storedLiquids[0].liquid, this.storedLiquids[0].amount);
         }
     },
 
     draw() {
         if (!this.storedLiquids) this.storedLiquids = [];
 
-        for (let i = 0; i < 2; i++) {
-            let region = this.block.bottomRegions[i];
-            if (!region || !region.found()) continue;
+        if (this.block.bottomRegions) {
+            for (let i = 0; i < 2; i++) {
+                let region = this.block.bottomRegions[i];
+                if (!region || !region.found()) continue;
 
-            if (i < this.storedLiquids.length && this.storedLiquids[i].amount > 0.01) {
-                let slot = this.storedLiquids[i];
-                let alpha = Mathf.clamp(slot.amount / this.block.liquidCapacity);
-                Draw.color(slot.liquid.color, alpha);
-                Draw.rect(region, this.x, this.y);
-            } else {
-                Draw.color(0.15, 0.15, 0.18, 1);
-                Draw.rect(region, this.x, this.y);
+                if (i < this.storedLiquids.length && this.storedLiquids[i].amount > 0.01) {
+                    let slot = this.storedLiquids[i];
+                    let alpha = Mathf.clamp(slot.amount / this.block.liquidCapacity);
+                    if (slot.liquid && slot.liquid.color) {
+                        Draw.color(slot.liquid.color, alpha);
+                        Draw.rect(region, this.x, this.y);
+                    }
+                } else {
+                    Draw.color(0.15, 0.15, 0.18, 1);
+                    Draw.rect(region, this.x, this.y);
+                }
             }
         }
 
         Draw.color();
-        Draw.rect(this.block.region, this.x, this.y);
+        if (this.block.region && this.block.region.found()) {
+            Draw.rect(this.block.region, this.x, this.y);
+        }
 
         if (this.block.rotorRegion && this.block.rotorRegion.found()) {
-            Draw.rect(this.block.rotorRegion, this.x, this.y, this.rotorAngle);
+            Draw.rect(this.block.rotorRegion, this.x, this.y, this.rotorAngle || 0);
         }
 
         if (this.block.topRegion && this.block.topRegion.found()) {
@@ -190,4 +228,3 @@ MultiPump.buildType = () => extend(Pump.PumpBuild, MultiPump, {
         }
     }
 });
-
